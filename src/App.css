@@ -1,0 +1,191 @@
+:root{
+  --bg:#edf4fb;
+  --panel:#ffffff;
+  --panel-2:#f4f7fb;
+  --text:#1f2937;
+  --muted:#6b7280;
+  --border:#e3e9f4;
+
+  --header-bar:#8fd1e7;
+  --header-bar-edge:#71c0dc;
+
+  --sidebar:#2a2d47;
+  --sidebar-accent:#3a3f63;
+  --sidebar-hover:#484d74;
+
+  --table-head:#eaf2fd;
+
+  --radius:12px;
+  --shadow:0 1px 2px rgba(0,0,0,.06), 0 0 0 1px var(--border);
+}
+
+*{box-sizing:border-box;transition:background-color .2s,border-color .2s,color .2s,box-shadow .2s,transform .2s}
+html,body,#root{height:100%}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font:400 15px/1.55 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+}
+
+/* ===== Layout ===== */
+.shell{
+  display:grid;
+  grid-template-columns:220px 1fr;   /* expanded sidebar */
+  min-height:100vh;
+}
+
+/* ===== Sidebar ===== */
+.sidebar{
+  background:linear-gradient(180deg,var(--sidebar) 0%,var(--sidebar-accent) 100%);
+  color:#fff;
+  padding:1.5rem 1rem;
+  display:flex;
+  flex-direction:column;
+  gap:1.25rem;
+  border-right:1px solid rgba(255,255,255,.08);
+}
+
+.sidebar h3{
+  margin:0;
+  font-size:1rem;
+  letter-spacing:.3px;
+  text-transform:uppercase;
+  color:#aeb8d1;
+}
+
+.nav{
+  display:flex;
+  flex-direction:column;
+  gap:.4rem;
+}
+
+.navlink{
+  color:#d8dcf0;
+  display:flex;
+  align-items:center;
+  gap:.8rem;
+  padding:.65rem .8rem;
+  border-radius:10px;
+  font-weight:500;
+  border:1px solid transparent;
+}
+.navlink:hover{
+  background:var(--sidebar-hover);
+  border-color:rgba(255,255,255,.08);
+}
+.navlink.active{
+  background:var(--sidebar-accent);
+  border-color:rgba(255,255,255,.12);
+  color:#fff;
+}
+.navlink svg{
+  flex-shrink:0;
+  width:18px;
+  height:18px;
+  opacity:.85;
+}
+
+/* ===== Main Content ===== */
+.content{padding:1.5rem 2rem}
+
+/* ===== Header Bar ===== */
+.header-bar{
+  background:linear-gradient(#a0d8ec,#8fd1e7);
+  border:1px solid var(--header-bar-edge);
+  color:#0f2b3a;
+  padding:.9rem 1rem;
+  border-radius:var(--radius);
+  margin-bottom:1rem;
+  box-shadow:var(--shadow);
+  font-weight:600;
+  letter-spacing:.2px;
+}
+
+/* ===== Cards & Buttons ===== */
+.card{
+  background:var(--panel);
+  border-radius:var(--radius);
+  border:1px solid var(--border);
+  box-shadow:var(--shadow);
+}
+.card:hover{transform:translateY(-1px)}
+
+.btn{
+  background:#2f6fb3;
+  color:#fff;
+  border:1px solid #2a66a6;
+  padding:.55rem .9rem;
+  border-radius:10px;
+  cursor:pointer;
+  font-weight:600;
+}
+.btn:hover{filter:brightness(1.05)}
+.btn:disabled{opacity:.6;cursor:not-allowed}
+
+/* ===== Home ===== */
+.select-block{max-width:480px;margin-inline:auto}
+.select-block label{display:block;margin-bottom:.45rem;color:var(--muted)}
+.select-block select{
+  width:100%;
+  padding:.65rem .75rem;
+  border-radius:10px;
+  border:1px solid var(--border);
+  background:#fff;
+  color:var(--text);
+}
+.select-block .actions{margin-top:.7rem;display:flex;gap:.5rem}
+
+/* ===== Client View ===== */
+.top-cards{
+  display:flex;gap:1rem;margin-bottom:1rem;flex-wrap:wrap;
+}
+.top-card{
+  flex:1 1 220px;
+  background:var(--panel-2);
+  border-radius:var(--radius);
+  padding:.85rem 1rem;
+  border:1px solid var(--border);
+  box-shadow:var(--shadow);
+  cursor:pointer;
+}
+.top-card .eyebrow{opacity:.7;font-size:12px}
+
+/* ===== Tables ===== */
+.table{
+  width:100%;
+  border-collapse:collapse;
+  background:var(--panel);
+  border-radius:var(--radius);
+  overflow:hidden;
+  border:1px solid var(--border);
+  box-shadow:var(--shadow);
+}
+.table thead{background:var(--table-head)}
+.table th,.table td{padding:.7rem .8rem;border-bottom:1px solid var(--border)}
+.table th{text-align:left;color:#3c4b63;font-weight:700}
+.table td.num{text-align:right}
+
+/* ===== Summary ===== */
+.summary{
+  margin-top:1rem;
+  background:#e9f2fb;
+  border-radius:var(--radius);
+  padding:.8rem 1rem;
+  display:flex;
+  gap:2rem;
+  flex-wrap:wrap;
+  border:1px solid var(--border);
+}
+
+/* ===== Company View ===== */
+.grid{display:grid;grid-template-columns:1fr;gap:1rem}
+@media (min-width:960px){.grid{grid-template-columns:1fr 1fr}}
+.chart-card{
+  background:var(--panel);
+  border-radius:var(--radius);
+  padding:1rem;
+  border:1px solid var(--border);
+  box-shadow:var(--shadow);
+}
+.chart-wrap{width:100%;height:300px}
